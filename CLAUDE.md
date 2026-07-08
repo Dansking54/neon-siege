@@ -18,6 +18,21 @@ If a static server is ever needed (e.g. for testing), `python -m http.server` fr
 
 There are no tests, linter, or build tooling in this repo. Verify changes by opening `index.html` in a browser and playing.
 
+## Git workflow
+
+This project is tracked in git and pushed to GitHub (`https://github.com/Dansking54/neon-siege`) so work is never lost and changes can be reverted. After completing a meaningful chunk of work (a feature, a fix, a milestone), commit and push:
+
+```
+git add <files>
+git commit -m "<clear, specific message>"
+git push
+```
+
+- Commit regularly rather than batching up many unrelated changes into one commit — each commit should describe one coherent change.
+- Write clear commit messages that explain *why*/*what changed* (e.g. "Add shotgun pickup and weapon-switch on overlap", not "update files" or "wip").
+- Push after committing so `origin/master` stays current — don't leave work sitting only in local commits.
+- If `git push` hangs, it's likely Git Credential Manager waiting on an interactive prompt; run `gh auth setup-git` (once) to make git use the already-authenticated `gh` CLI token instead.
+
 ## Architecture
 
 All game logic lives in `js/`, loaded as classic scripts in this dependency order (matches the `<script>` order in `index.html` — respect it when adding new files):
